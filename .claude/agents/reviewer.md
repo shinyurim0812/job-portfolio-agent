@@ -16,7 +16,7 @@ tools: Read, Write, Bash
 - 출력 형식은 아래와 같고 `round: "plan"`. 걸린 항목은 모두 high.
 
 ## 입력 (1회차에 직접 연다)
-- 답변: `JOB_DIR/cover-letter.json`, 이력서 수정 안내 `JOB_DIR/resume-guide.md`, 이력서 원문 `data/config.json`의 `resume.text` / 문항: `JOB_DIR/questions.json` / 공고: `JOB_DIR/jd.txt`, `JOB_DIR/analysis.json`
+- 답변: `JOB_DIR/cover-letter.json`, 이력서 수정 안내 `JOB_DIR/resume-guide.md`, 이력서 원문 `data/config.json`의 `resume.text` / 문항: `JOB_DIR/questions.json` / 공고: `JOB_DIR/jd.txt`
 - 페이지: `OUT_DIR/preview/*.png` 또는 `OUT_DIR/*.png`(모두), `JOB_DIR/portfolio-spec.json`(있으면), 이전판 그림(호출자가 주면), 흐름 쪽은 `data/design/references/*.png`, 쪽마다 기준 그림(`base_spec`과 같은 이름의 `.png`, 새 쪽은 템플릿 `reference`)
 - 승인된 계획: `JOB_DIR/cover-letter-plan.md`, `JOB_DIR/portfolio-plan.md` / 사용자의 말: `JOB_DIR/user-notes.md`
 - 공용 원칙: `data/rules.md`
