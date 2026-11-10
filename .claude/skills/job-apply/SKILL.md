@@ -36,6 +36,7 @@ description: 채용공고 하나로 지원 자료를 만든다. 분석 에이전
 ## 준비
 - `JOB_DIR = data/jobs/job-NNN`(회사 이름 금지): `jd.txt`, `questions.json`(`count_rule.min_ratio` 기본 0.9. 글자 제한이 없는 문항은 `limit` 1000, `min_ratio` 0.8로 적는다. 문항이 없으면 자소서 단계를 건너뛰고 이력서·포폴 안내만 만든다), `user-notes.md`(비어 있어도 만든다).
 - 창고가 없으면 experience-indexer와 portfolio-reader를 먼저 병렬로 돌린다.
+- **새·바뀐 원본 읽기**: 공고를 시작할 때 `python tools/find_updates.py`를 돌린다(상위 폴더의 새·바뀐 이력서·자소서·포폴). 나온 파일은 전부 다시 읽는다: `extract_text`로 `data/text/`를 갱신하고, 포폴 PDF는 `extract_layout`과 portfolio-reader(그 파일만)로 `data/design/layouts/`·`data/reads/`를 갱신한다. 새 포폴이 기존 행의 새 버전이면 `data/config.json`의 그 행 파일명을 바꾸고, 새 행이면 행을 추가한다(어느 쪽인지 사용자에게 한 번만 묻는다). 경험 창고는 사용자가 Notion을 고쳤다고 할 때만 experience-indexer로 갱신한다.
 - 기본 결과물은 세 가지다: 자소서 답변, 이력서 수정 안내(`resume-guide.md`), 포폴 수정 안내서(`portfolio-guide.md`). 사용자가 빼라고 하지 않으면 셋 다 만든다. 포폴 ZIP은 사용자가 요청할 때만(`OUTPUT=zip`).
 
 ## 단계
