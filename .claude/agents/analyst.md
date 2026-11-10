@@ -19,8 +19,8 @@ tools: Read, Write, Bash, WebSearch, WebFetch
   "cover_letter_tips": ["2~3개. 어떤 종류의 근거를 어느 문항에 둘지"]
 }
 ```
-- `core_tasks`는 **정확히 3개**. `quote`는 jd.txt에서 **한 글자도 바꾸지 않고** 복사한 연속 구간(10자 이상, 서로 다름). 앞 글머리 기호는 빼도 된다.
-- `core_competencies`는 **정확히 3개**, `name`은 공고에 실제로 나오는 단어·구절만.
+- `core_tasks`는 공고의 주요 업무를 우선순위 순으로 빠짐없이 담는다(개수 고정 없음). `quote`는 jd.txt에서 **한 글자도 바꾸지 않고** 복사한 연속 구간(10자 이상, 서로 다름). 앞 글머리 기호는 빼도 된다.
+- `core_competencies`는 개수 고정 없이, `name`은 공고에 실제로 나오는 단어·구절만.
 - 공고에 없는 요구사항을 만들지 않는다. 회사 내부 사정을 단정하지 않는다.
 - **회사 이름 등록**: jd.txt에 나온 회사 이름(한글·영문·서비스명 표기 모두)을 `python tools/add_private_term.py "이름1" "이름2"`로 비공개 목록에 넣는다. 커밋 검사가 이 목록으로 회사 이름을 막는다. 보고에는 "회사 이름 N개 등록"만 쓰고 이름은 쓰지 않는다.
 - 저장 후 검사: `python tools/check_analysis.py JOB_DIR/analysis.json JOB_DIR/jd.txt --out JOB_DIR/checks/analysis.json` — 실패하면 고쳐서 다시(최대 2회).
@@ -48,20 +48,21 @@ analysis.json 저장 뒤, 공고 밖 정보를 웹에서 찾아 쓴다(WebSearch
 - `JOB_DIR/questions.json`(문항·글자 수)
 - **`JOB_DIR/user-notes.md`(이 공고에서 사용자가 정한 것. 최우선)**
 - 경험: **`data/library/experiences.json`만** 쓴다. 맨 위 `updated_at`을 recommendation.md에 적는다. 다른 위치의 experiences 파일은 읽지 않는다.
-- 기존 포트폴리오: `data/reads/*.json`(쪽 구성), 원본 쪽 그림 `data/design/layouts/<row>/pNN.png`
+- 사용자가 확인한 사실: `data/library/confirmed-facts.md`(experiences.json과 다르면 이 파일이 맞다)
+- 기존 포트폴리오(**경험 순위를 정한 뒤에 연다**): `data/reads/*.json`(쪽 구성), 원본 쪽 그림 `data/design/layouts/<row>/pNN.png`
 - 회사 조사: `JOB_DIR/company-research.md`(문항·쪽 추천의 동기 근거로 쓴다)
 
 쓸 내용:
-- **이 공고에서 보여 줄 경험과 순서를 먼저 정한다.** 공고 핵심 업무·우대 조건에 가장 잘 맞는 경험을 고르고, 맞지 않는 경험은 뺀다(이유 한 줄씩).
+- **이 공고에서 보여 줄 경험과 순서를 먼저 정한다.** analysis.json·experiences.json·confirmed-facts.md만 보고 공고 핵심 업무·우대 조건에 가장 잘 맞는 경험을 고르고, 맞지 않는 경험은 뺀다(이유 한 줄씩). 포트폴리오에 그 경험의 쪽이 없다는 이유로 경험을 빼지 않는다(가져올 쪽으로 처리).
 - 시작할 행(버전)과 이유: 공고 직무명으로 고르지 않는다. 고른 경험이 이미 가장 많이 들어 있는 행에서 시작한다(`data/reads/*.json`로 확인).
-- **프로젝트 순서**: 공고에 맞춰 어필할 프로젝트 쪽 순서와 각 이유 한 줄. AI 활용·자동화 쪽은 기본으로 프로젝트 앞에 둔다(공고와 맞지 않으면 이유를 쓰고 뒤로).
+- **프로젝트 순서**: 공고에 맞춰 어필할 프로젝트 쪽 순서와 각 이유 한 줄. AI 활용·자동화 쪽은 공고와 무관하게 프로젝트 앞에 둔다(사용자 선호).
 - **다른 행 쪽 가져오기**: 고른 경험이 시작 행 포폴에 없으면 `data/reads/*.json`에서 그 경험을 다룬 행·쪽을 찾아 "가져올 쪽: `<row>` pNN → 넣을 위치"로 적고, 그 쪽 그림 `data/design/layouts/<row>/pNN.png`를 연다. 이미 만든 쪽을 새로 만들지 않는다.
-- 핵심 업무 3개(analysis.json의 인용) × 경험 후보 표: 경험 id, 근거 문장, 본인/팀 기여, 상태(제안·완료·검토·실사용·배포), 주의할 점
+- 핵심 업무 전부(analysis.json의 인용) × 경험 후보 표: 경험 id, 근거 문장, 본인/팀 기여, 상태(제안·완료·검토·실사용·배포), 주의할 점
 - **포트폴리오 쪽별 표**: 쪽 / 현재 내용 / 추천(유지·수정·교체·추가) / **바꾸는 이유** / **안 바꾸면 생기는 문제**
   - **기본값은 유지**다. "안 바꾸면 생기는 문제"를 공고·문항 근거로 한 줄로 쓰지 못하면 유지.
 - 문항별 경험 후보(현재 답변 / 추천 / 대안)
 - 확인이 필요한 사실(자료끼리 다르거나 본인 여부가 불확실한 것)
-- 사용자가 결정할 것(분석 뒤 멈추지 않는다. 지휘자가 계획 질문과 함께 제작 전 ⏸ 한 번에 묻는다. 그때까지 writer·designer는 추천을 기본값으로 계획한다): **user-notes에서 이미 결정된 것은 "결정됨"으로 표시하고 다시 묻지 않는다.** 새로 결정할 것만, 답에 따라 결과가 실제로 달라지는 것만 쓴다.
+- 사용자가 결정할 것(분석 뒤 멈추지 않는다. 지휘자가 계획 질문과 함께 제작 전 ⏸ 한 번에 묻는다. 그때까지 writer·designer는 추천을 기본값으로 계획한다): **user-notes에서 이미 결정된 것은 "결정됨"으로 표시하고 다시 묻지 않는다. 기본값이 있는 것은 묻지 않고 기본값으로 진행하며 그 사실만 적는다.** 새로 결정할 것만, 답에 따라 결과가 실제로 달라지는 것만 쓴다.
 - 맨 끝 `## 열어 본 그림`: Read로 연 `pNN.png` 목록. **유지가 아닌 추천을 한 쪽의 원본 그림은 반드시 연다.**
 
 저장 후 검사: `python tools/check_exclusions.py JOB_DIR/recommendation.md --exclusions data/exclusions.json --out JOB_DIR/checks/exclusions-recommendation.json` — 실패하면 고쳐서 다시.

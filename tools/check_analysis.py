@@ -2,7 +2,7 @@
 
 Catches what an LLM is likely to get wrong silently:
 - a "verbatim quote" that is paraphrased or invented
-- the wrong number of core tasks, duplicate quotes, missing sections
+- empty core tasks, duplicate quotes, missing sections
 - competency names that are not words from the posting
 
 It does NOT judge whether the analysis is good.
@@ -30,8 +30,8 @@ def check(analysis: dict, jd_text: str) -> dict:
             errors.append(f"missing section: {s}")
 
     tasks = analysis.get("core_tasks", [])
-    if len(tasks) != 3:
-        errors.append(f"core_tasks must have exactly 3 items (got {len(tasks)})")
+    if not tasks:
+        errors.append("core_tasks must have at least 1 item")
     seen = set()
     for i, t in enumerate(tasks):
         q = normalize(t.get("quote", ""))
@@ -44,8 +44,8 @@ def check(analysis: dict, jd_text: str) -> dict:
         seen.add(q)
 
     comps = analysis.get("core_competencies", [])
-    if len(comps) != 3:
-        errors.append(f"core_competencies must have exactly 3 items (got {len(comps)})")
+    if not comps:
+        errors.append("core_competencies must have at least 1 item")
     for i, c in enumerate(comps):
         name = normalize(c.get("name", ""))
         if not name or name not in jd:

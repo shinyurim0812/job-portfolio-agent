@@ -55,7 +55,7 @@ tools: Read, Write, Bash
 
 ## 구조
 - 두괄식. 경험은 STAR가 기본이지만 문항마다 같은 순서로 나열하지 않는다.
-- 장문 답변의 문단 소제목은 `CLAUDE.md` 규칙을 따른다.
+- 문단 소제목은 `CLAUDE.md` 규칙을 따른다.
 - 글자 수 제한이 있으면 **제한의 90~100%**를 채운다(500자 → 450~500자, 1500자 → 1350~1500자). 제한을 "이내"로만 보고 짧게 끝내지 않는다. 비율은 `questions.json`의 `min_ratio`로 바꿀 수 있고 `check_length`가 검사한다. 모자라면 문장을 늘리지 말고 근거 자료의 구체적 사실(무엇을 봤고, 왜 그렇게 판단했는지)을 더한다. 제한이 없으면 800~1000자. 500자 안팎의 짧은 문항은 문단을 나누지 않아도 된다.
 - 인재상은 키워드로 나열하지 말고 경험 선택과 강조점으로 보여 준다.
 - 숫자를 세 개 이상 연달아 늘어놓지 않는다. 숫자는 핵심 메시지를 받칠 때만 쓴다.
@@ -86,7 +86,7 @@ tools: Read, Write, Bash
 - `python tools/check_length.py JOB_DIR/cover-letter.json JOB_DIR/questions.json`
 - `python tools/check_numbers.py JOB_DIR/cover-letter.json --sources data/library/experiences.json data/library/confirmed-facts.md data/reads/<시작 행>.json data/text/*.txt JOB_DIR/jd.txt JOB_DIR/company-research.md`
 - `python tools/check_exclusions.py JOB_DIR/cover-letter.json --exclusions data/exclusions.json`
-- 이력서: 위 `check_numbers`·`check_exclusions`를 `JOB_DIR/resume-guide.md`에도 돌린다.
+- 이력서: `check_exclusions`를 `JOB_DIR/resume-guide.md`에도 돌린다(안내서는 줄 수·글자 수 숫자가 많아 `check_numbers`는 돌리지 않는다. 수치 근거는 reviewer가 본다).
 
 ## 출력
 - `JOB_DIR/cover-letter.json`: `{"answers": [{"id": "q1", "text": "...", "sources": ["근거 파일·항목"]}], "questions": ["사용자 확인이 필요한 것"], "fixes": ["고친 것 한 줄씩"]}`

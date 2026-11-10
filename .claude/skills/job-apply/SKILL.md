@@ -34,7 +34,7 @@ description: 채용공고 하나로 지원 자료를 만든다. 분석 에이전
 - `recommendation.md`(경험 선택·순서·시작 행)가 writer와 designer를 묶는다. 둘 다 이것을 따른다.
 
 ## 준비
-- `JOB_DIR = data/jobs/job-NNN`(회사 이름 금지): `jd.txt`, `questions.json`(`count_rule.min_ratio` 기본 0.9), `user-notes.md`(비어 있어도 만든다).
+- `JOB_DIR = data/jobs/job-NNN`(회사 이름 금지): `jd.txt`, `questions.json`(`count_rule.min_ratio` 기본 0.9. 글자 제한이 없는 문항은 `limit` 1000, `min_ratio` 0.8로 적는다. 문항이 없으면 자소서 단계를 건너뛰고 이력서·포폴 안내만 만든다), `user-notes.md`(비어 있어도 만든다).
 - 창고가 없으면 experience-indexer와 portfolio-reader를 먼저 병렬로 돌린다.
 - 기본 결과물은 세 가지다: 자소서 답변, 이력서 수정 안내(`resume-guide.md`), 포폴 수정 안내서(`portfolio-guide.md`). 사용자가 빼라고 하지 않으면 셋 다 만든다. 포폴 ZIP은 사용자가 요청할 때만(`OUTPUT=zip`).
 
@@ -54,8 +54,8 @@ description: 채용공고 하나로 지원 자료를 만든다. 분석 에이전
    - 1회차: 전체 → `review/r1.json`. open 항목(`needs_user: false`)을 writer(`q*`, `resume`)·designer(`p*`)에 `MODE=revise`로 넘긴다.
    - 2·3회차: 이전 항목이 해결됐는지와 고치면서 새로 생긴 문제만 본다.
    - open이 없으면 끝. 3회차 뒤에도 남으면 `MODE=final`로 한 번 더 고치고 코드 검사로 확인한다. high가 남으면 한 줄 질문으로 사용자에게 묻는다.
-   - 전달 뒤 수정 요청: `user-notes.md`에 적고 → 해당 에이전트 revise → 같은 루프 → 보여 준다.
-7. **확인 (코드)**: `check_length`, `check_numbers`(sources에 `data/library/experiences.json`), `check_exclusions`, `python -m pytest -q`. 결과만 보고 내용은 고치지 않는다.
+   - 전달 뒤 수정 요청: `user-notes.md`에 적고 → 해당 에이전트 revise → 같은 루프 → 보여 준다. 결과물 종류가 늘면(예: 포폴을 나중에 요청) analyst가 추천부터 다시 쓴다. 계획을 다시 만들면 이전 계획·`review/` 파일은 `JOB_DIR/archive/`로 옮긴다.
+7. **확인 (코드)**: `check_length`·`check_numbers`는 `cover-letter.json`에(출처 목록은 writer 지침의 명령 그대로), `check_exclusions`는 모든 산출물에 돌리고, 결과는 `JOB_DIR/checks/`에 `--out`으로 덮어쓴다. `python -m pytest -q`. 결과만 보고 내용은 고치지 않는다. 안내서의 수치 근거는 reviewer가 본다.
 8. **전달**: `output/job-NNN/DELIVERY.md`에 결과물 경로, 코드 검사 결과, 회차별로 고친 것, 에이전트가 대신 판단한 곳, 사용자가 직접 할 일을 적고, 답변 원문과 바뀌는 문구를 대화에 보여 준다.
 
 ## 사용 한도로 끊겼을 때

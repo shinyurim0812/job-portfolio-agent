@@ -55,12 +55,20 @@ def test_one_character_change_fails():
     assert not check(bad, JD)["ok"]
 
 
-def test_requires_exactly_three_core_tasks():
-    bad = copy.deepcopy(GOOD)
-    bad["core_tasks"] = bad["core_tasks"][:2]
-    r = check(bad, JD)
-    assert not r["ok"]
-    assert any("3" in e for e in r["errors"])
+def test_core_tasks_count_is_not_fixed():
+    two = copy.deepcopy(GOOD)
+    two["core_tasks"] = two["core_tasks"][:2]
+    assert check(two, JD)["ok"]
+    four = copy.deepcopy(GOOD)
+    four["core_tasks"].append({"name": "끈기", "quote": "요청 뒤의 목적을 읽습니다. 크게 맡기고", "analysis": "..."})
+    assert check(four, JD)["ok"]
+
+
+def test_empty_core_tasks_or_competencies_fail():
+    for key in ("core_tasks", "core_competencies"):
+        bad = copy.deepcopy(GOOD)
+        bad[key] = []
+        assert not check(bad, JD)["ok"], key
 
 
 def test_duplicate_quotes_fail():

@@ -11,7 +11,7 @@ tools: Read, Write, Bash
 
 ## MODE=plan-review → `JOB_DIR/review/plan.json`
 제작 전, 사용자 확인 전에 계획의 **방향만** 본다. 문장 다듬기는 보지 않는다.
-- 입력: `questions.json`, `jd.txt`, `cover-letter-plan.md`(맨 끝 이력서 절 포함), `portfolio-plan.md`, `recommendation.md`, `user-notes.md`, `data/rules.md`, 과정 쪽이 있으면 `.claude/skills/job-apply/SKILL.md`
+- 입력: `questions.json`, `jd.txt`, `cover-letter-plan.md`(맨 끝 이력서 절 포함), `portfolio-plan.md`, `recommendation.md`, `user-notes.md`, `data/rules.md`, `data/library/experiences.json`(더 맞는 경험이 빠졌는지 보는 근거), 과정 쪽이 있으면 `.claude/skills/job-apply/SKILL.md`
 - 본다: **고른 경험·순서·포폴 시작 행이 공고 핵심 업무에 가장 맞는가(더 맞는 경험이 빠졌거나 덜 맞는 경험이 들어갔는가), 계획이 recommendation과 다르면 이유가 있는가** / 답변 기준 1(문항 일치)을 계획에 적용 / 문항끼리 같은 사건·주장 겹침 / 답변과 포폴이 같은 경험·같은 말을 하는가 / 과정 그림 계획이 실제 절차와 맞는가 / "보여 줄 한 가지"가 문항이 묻는 것에 답하는가
 - 출력 형식은 아래와 같고 `round: "plan"`. 걸린 항목은 모두 high.
 
@@ -30,7 +30,7 @@ tools: Read, Write, Bash
 ## 기준표 — 답변 (문항마다)
 작성 에이전트도 쓰기 전에 이 기준표를 읽고 스스로 점검한다.
 1. **문항 일치**: 계획이 아니라 **`questions.json`의 문항 원문과 `jd.txt`를 직접** 대조한다. 문항이 묻는 것에 모두, 묻는 순서대로 답했는가. "이 일", "이 직무"처럼 공고를 가리키는 말이 있으면 공고 주요업무 원문의 업무를 짚었는가. 문항이 "해 본 것"을 물으면 실제로 한 일인가(추측·다짐이 아닌가). 계획이 문항과 어긋나 있으면 계획까지 지적한다. **어긋나면 무조건 high.**
-2. **기억에 남는 한 가지**: 다 읽고 한 문장으로 말할 수 있는가. 그것이 계획의 핵심 메시지와 같은가.
+2. **기억에 남는 한 가지**: 다 읽고 한 문장으로 말할 수 있는가. 그것이 계획의 핵심 메시지와 같고, `analysis.json`의 어느 공고 요건을 증명하는가.
 3. **나열**: 사실·숫자를 연달아 늘어놓아 목록처럼 읽히는가. 왜 그렇게 판단했는지가 보이는가.
 4. **근거**: 문장마다 근거 자료에 있는가. 본인/팀, 제안/완료, 검토/배포 구분. 숫자가 센 대상.
 5. **표현**: 금지 표현(`.claude/agents/cover-letter-writer.md`), 같은 어미 반복, 어색한 첫 문장, 참조 표기, `data/rules.md` 위반.
