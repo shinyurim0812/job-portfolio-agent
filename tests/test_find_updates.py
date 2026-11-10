@@ -30,25 +30,29 @@ def test_up_to_date_source_is_not_reported(tmp_path):
     assert find_updates(src, txt) == {"changed": [], "new": []}
 
 
-def test_file_without_text_is_new_only_if_newer_than_latest_extraction(tmp_path):
+def test_bracket_named_file_without_text_is_new(tmp_path):
     src, txt = setup(tmp_path)
-    touch(txt / "포트폴리오_가.txt", 5000)
-    touch(src / "포트폴리오_가.pdf", 4000)
-    touch(src / "포트폴리오_옛날.pdf", 1000)   # 예전 파일: 새 것이 아니다
-    touch(src / "포트폴리오_새것.pdf", 6000)
-    assert find_updates(src, txt) == {"changed": [], "new": ["포트폴리오_새것.pdf"]}
+    touch(src / "[가회사 직무] 이력서.pdf", 1000)
+    touch(src / "[가회사 직무] 포트폴리오.pdf", 1000)
+    assert find_updates(src, txt)["new"] == ["[가회사 직무] 이력서.pdf", "[가회사 직무] 포트폴리오.pdf"]
 
 
-def test_everything_is_new_when_nothing_was_extracted(tmp_path):
+def test_old_style_file_without_text_is_not_new(tmp_path):
     src, txt = setup(tmp_path)
-    touch(src / "자기소개서_가.docx", 1000)
-    assert find_updates(src, txt)["new"] == ["자기소개서_가.docx"]
+    touch(src / "포트폴리오_옛날.pdf", 9000)
+    assert find_updates(src, txt) == {"changed": [], "new": []}
+
+
+def test_extracting_other_files_does_not_hide_new_files(tmp_path):
+    src, txt = setup(tmp_path)
+    touch(src / "[가회사 직무] 이력서.pdf", 1000)
+    touch(txt / "이력서_다른것.txt", 9000)   # 나중에 다른 파일을 추출해도 새 파일은 남아 있어야 한다
+    assert find_updates(src, txt)["new"] == ["[가회사 직무] 이력서.pdf"]
 
 
 def test_only_resume_coverletter_portfolio_documents(tmp_path):
     src, txt = setup(tmp_path)
-    touch(txt / "이력서_가.txt", 1000)
-    touch(src / "공고캡처.pdf", 9000)
-    touch(src / "이력서_메모.txt", 9000)
-    touch(src / "자기소개서_가.docx", 9000)
-    assert find_updates(src, txt)["new"] == ["자기소개서_가.docx"]
+    touch(src / "[가회사 직무] 공고캡처.pdf", 9000)
+    touch(src / "[가회사 직무] 이력서_메모.txt", 9000)
+    touch(src / "[가회사 직무] 자기소개서.docx", 9000)
+    assert find_updates(src, txt)["new"] == ["[가회사 직무] 자기소개서.docx"]

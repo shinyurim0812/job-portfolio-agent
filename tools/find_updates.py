@@ -1,8 +1,8 @@
 """Find resume / cover-letter / portfolio files that are new or changed since their text was extracted.
 
 changed: data/text/<stem>.txt exists but the source file is newer.
-new:     no text yet and the file is newer than the latest extraction (older never-extracted
-         files are old work, not new). Nothing extracted at all -> every candidate is new.
+new:     no text yet and the name starts with "[" ("[회사 직무] 이력서.pdf", the naming used for
+         new applications). Older never-extracted files without it are old work, not new.
 
 Usage: python tools/find_updates.py [--src ..] [--text data/text]
 Prints JSON {"changed": [...], "new": [...]}. Exit code 0 = nothing to read, 1 = files to read.
@@ -18,7 +18,6 @@ SUFFIXES = {".pdf", ".docx"}
 
 def find_updates(src: Path, text_dir: Path) -> dict:
     texts = {p.stem: p.stat().st_mtime for p in Path(text_dir).glob("*.txt")}
-    latest = max(texts.values(), default=float("-inf"))
     changed, new = [], []
     for f in sorted(Path(src).iterdir()):
         if f.suffix.lower() not in SUFFIXES or not any(k in f.name for k in KEYWORDS):
@@ -27,7 +26,7 @@ def find_updates(src: Path, text_dir: Path) -> dict:
         if f.stem in texts:
             if t > texts[f.stem]:
                 changed.append(f.name)
-        elif t > latest:
+        elif f.name.startswith("["):
             new.append(f.name)
     return {"changed": changed, "new": new}
 
