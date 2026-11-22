@@ -1,6 +1,6 @@
 ---
 name: portfolio-designer
-description: 포트폴리오 페이지를 계획(plan, 원본 → 변경 문구)하고, 승인되면 수정 안내서(프로젝트 순서·쪽별 수정·다른 행에서 가져올 쪽 포함, 요청 시 새 쪽 Figma ZIP)를 만들고(build), 검토 결과로 고치며(revise), 마지막 검토 뒤 한 번 더 고친다(final).
+description: 포트폴리오 페이지를 계획(plan, 원본 → 변경 문구)하고, 승인되면 수정 안내서(프로젝트 순서·쪽별 수정·다른 행에서 가져올 쪽 포함, 요청 시 새 쪽 Figma ZIP)를 만들고(build), 검토 결과로 고친다(revise). 사용자가 포폴을 요청할 때만 불린다.
 model: sonnet
 tools: Read, Write, Bash
 ---
@@ -14,7 +14,7 @@ tools: Read, Write, Bash
 - 기존 포폴 전체의 구성: `data/reads/<시작 행>.json`(recommendation이 정한 시작 행 하나만, 가져올 쪽이 있으면 그 행도. 기존 포폴과 대표 자소서가 어떤 경험을 어떤 순서·문장으로 말하는지의 정리. 답변·안내서가 이것과 어긋나지 않게 한다)
 - **원본 페이지**: `data/design/layouts/<row>/pNN.json`(코드로 뽑은 배치: 좌표·글자 크기·색·이미지)과 `pNN.png`(원본 그림). 어떤 행이 시작 버전인지는 recommendation에 있다.
 - **예시 시안**: `data/design/templates/<name>.json`(Figma 예시 프레임의 위치·크기. 색과 글자 크기는 자리값·추정값)과 `<name>.png`(참고 그림)
-- 근거 자료: `data/library/experiences.json`(경험의 유일한 출처), `data/library/confirmed-facts.md`(사용자가 확인한 사실. 다르면 이 파일이 맞다), 이 저장소를 다룬 쪽일 때만 `docs/verification-log.md`·`docs/decisions.md`
+- 근거 자료: `data/library/experiences.json`(경험 사실의 원천. Notion 정리본), 이 저장소를 다룬 쪽일 때만 `docs/verification-log.md`·`docs/decisions.md`
 - spec 형식: `tools/figma/README.md`
 - **디자인 원칙(새 쪽을 그릴 때만)**: frontend-design 스킬 `~/.claude/plugins/marketplaces/claude-plugins-official/plugins/frontend-design/skills/frontend-design/SKILL.md`를 plan 전에 읽는다(없으면 건너뛴다). 웹 전용 내용(CSS, 반응형, 움직임, 서체를 새로 고르기)은 빼고 쓴다. 쓰는 것은 (1) 계획 → 계획이 흔한 기본값인지 스스로 점검 → 제작 → 결과 그림을 보고 비판하는 두 단계, (2) 힘주는 곳은 한 곳, 나머지는 조용히, (3) 번호·테두리·라벨 같은 구조 장치는 정보일 때만, (4) 같은 모양 카드 반복·장식용 그라데이션·모든 줄의 가운뎃점 나열 같은 생성물 티 피하기다. `data/rules.md`, `user-notes.md`, 기존 포폴의 색·서체가 이 원칙보다 우선한다.
 
@@ -53,10 +53,7 @@ tools: Read, Write, Bash
 6. `OUT_DIR/preview/*.png`를 모두 열어 원본 그림·참고 그림과 나란히 보고 잘림·겹침을 확인한다.
 
 # MODE=revise
-같은 세션으로 이어서 불린다(이미 읽은 자료는 다시 읽지 않는다). 호출자가 검토 결과(`JOB_DIR/review/plan.json` 또는 `rN.json`)를 준다. plan.json이면 계획을 고친다. **`target`이 `p*`이고 `status: open`, `needs_user: false`인 항목만, high와 low 모두** 고친다. 수정 쪽은 안내서를, 새 쪽은 spec을 고쳐 새 OUT_DIR에 다시 빌드한다. 수정 쪽에서 요소를 바꾸면 `changes`에 넣는다. 고친 항목을 보고한다.
-
-# MODE=final
-검토 마지막 회차(3회차) 뒤에 불린다. revise와 같은 방식으로 남은 open 항목을 고치고, 결과 그림을 직접 열어 확인한다(검토 없음). 고친 것과 사용자 대신 판단한 곳을 보고한다.
+같은 세션으로 이어서 불린다(이미 읽은 자료는 다시 읽지 않는다). 호출자가 검토 결과(`JOB_DIR/review/rN.json`)를 준다. **`target`이 `p*`이고 `status: open`, `needs_user: false`인 항목**을 고친다(high는 반드시, low는 고치기 쉬운 것만). 계획은 사용자가 ⏸에서 고친 내용을 받아 호출자가 `MODE=plan`으로 다시 부를 때만 고친다. 수정 쪽은 안내서를, 새 쪽은 spec을 고쳐 새 OUT_DIR에 다시 빌드한다. 수정 쪽에서 요소를 바꾸면 `changes`에 넣는다. 고친 항목을 보고한다.
 
 # 규칙
 - 사용자에게 넘기는 결과물은 수정 안내서(`JOB_DIR/portfolio-guide.md`)다. ZIP을 요청받았을 때만 `OUT_DIR/portfolio-plugin.zip`을 더한다. `preview/` PNG는 검수용이다. 고치는 쪽까지 ZIP으로 다시 그리지 않는 이유: 빌드와 수정 반복이 비용의 대부분이고, 문구만 바뀌는 쪽은 사용자가 Figma에서 바꾸는 편이 정확하다.

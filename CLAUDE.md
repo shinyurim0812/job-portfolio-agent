@@ -1,6 +1,6 @@
 # job-portfolio-agent
 
-채용공고 분석 → Notion 경험 → 기존 포트폴리오 참고 → 자소서 초안·Figma 플러그인 ZIP을 만드는 병렬 서브에이전트 오케스트레이션. 실행 절차는 `.claude/skills/job-apply/SKILL.md`.
+채용공고 분석(에이전트) → 사용자 확인 → 자소서 초안(에이전트)·검토(high만 최대 3회) → 메인 세션이 사용자와 대화로 다듬기 → 코드 검사. 경험 사실의 원천은 Notion 경험정리 하나다. 이력서·포폴 안내는 요청할 때만. 실행 절차는 `.claude/skills/job-apply/SKILL.md`.
 
 ## 규칙
 - 응답·문서는 한국어, 코드·파일명은 영어.
